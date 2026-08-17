@@ -106,8 +106,8 @@ function MidnightMountTooltip.ProcessAuras(self)
   for i = 1, 40 do
     local auraData = C_UnitAuras.GetAuraDataByIndex(unit, i, Enum.AuraFilters and Enum.AuraFilters.HELPFUL or AuraFilters and AuraFilters.HELPFUL);
       
-    -- stop if no more auras
-    if not auraData then
+    -- stop if pcall fails or no more auras
+    if not success or not auraData then
       break;
     end
     
