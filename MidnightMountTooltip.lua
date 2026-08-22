@@ -69,7 +69,7 @@ end
 -- called when the unit tooltip event is fired
 function MidnightMountTooltip.ProcessAuras(self)
   -- exit early if in combat, so we don't breaks the secrets!!! shhhh!
-  if InCombatLockdown() then
+  if InCombatLockdown() or UnitAffectingCombat("player") then
     return;
   end
 
