@@ -69,15 +69,15 @@ end
 -- called when the unit tooltip event is fired
 function MidnightMountTooltip.ProcessAuras(self)
   -- exit early if in combat, so we don't breaks the secrets!!! shhhh!
-  if InCombatLockdown() or UnitAffectingCombat("player") then
+  if InCombatLockdown() then
     return;
   end
 
-   local success, name, unit = pcall(function() return self:GetUnit() end);
+  local unit = "mouseover";
 
   -- ! Early Return
   -- exit early if the unit is nil or false
-  if not success or not unit then
+  if not unit then
     return;
   end
 
@@ -104,10 +104,10 @@ function MidnightMountTooltip.ProcessAuras(self)
     See https://warcraft.wiki.gg/wiki/API_C_UnitAuras.GetAuraDataByIndex
   ]]
   for i = 1, 40 do
-    local auraData = C_UnitAuras.GetAuraDataByIndex(unit, i, Enum.AuraFilters and Enum.AuraFilters.HELPFUL or AuraFilters and AuraFilters.HELPFUL);
+    local ok, auraData = pcall(C_UnitAuras.GetAuraDataByIndex, unit, i, Enum.AuraFilters and Enum.AuraFilters.HELPFUL or AuraFilters and AuraFilters.HELPFUL);
       
     -- stop if pcall fails or no more auras
-    if not success or not auraData then
+    if not ok or not auraData then
       break;
     end
     
@@ -116,9 +116,6 @@ function MidnightMountTooltip.ProcessAuras(self)
       break;
     end
   end
-
-  -- we dont really need a return value, this feels bad =(
-  -- probably need to look at GameTooltip:HookScript for return values
 end
 
 -- hook into the tooltip event, which fires on specific mousovers,
